@@ -292,12 +292,23 @@ export function createMentorusCore(
     };
   }
 
+  function isValidRpcId(id: unknown): id is string | number | null {
+    return typeof id === "string" || (typeof id === "number" && Number.isFinite(id)) || id === null;
+  }
+
+  function isValidEnvelope(raw: unknown): raw is Record<string, unknown> & { jsonrpc: "2.0"; method: string } {
+    return isRecord(raw) && raw.jsonrpc === "2.0" && typeof raw.method === "string";
+  }
+
   function handleMessage(raw: unknown, ctx?: DispatchContext): JsonRpcResponse | null {
-    if (!isRecord(raw) || raw.jsonrpc !== "2.0" || typeof raw.method !== "string") {
-      const id = isRecord(raw) && raw.id !== undefined ? raw.id : null;
+    if (!isValidEnvelope(raw)) {
+      const id = isRecord(raw) && isValidRpcId(raw.id) ? raw.id : null;
       return { jsonrpc: "2.0", id, error: { code: -32600, message: "Invalid request" } };
     }
     if (raw.id === undefined) return null;
+    if (!isValidRpcId(raw.id)) {
+      return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" } };
+    }
 
     const id = raw.id;
     const params = isRecord(raw.params) ? raw.params : undefined;
@@ -369,13 +380,19 @@ export function createMentorusCore(
     if (payload.length > MAX_BATCH_SIZE) {
       const msg = `Batch size exceeds limit of ${MAX_BATCH_SIZE}`;
       const keyed: JsonRpcResponse[] = [];
+      let hasMalformedUnkeyed = false;
       for (const item of payload) {
-        if (isRecord(item) && item.id !== undefined) {
+        if (isRecord(item) && isValidRpcId(item.id)) {
           keyed.push({ jsonrpc: "2.0", id: item.id, error: { code: -32600, message: msg } });
+        } else if (!isValidEnvelope(item) || item.id !== undefined) {
+          hasMalformedUnkeyed = true;
         }
       }
-      if (keyed.length > 0) return keyed;
-      return payload.every(isRecord) ? null : { jsonrpc: "2.0", id: null, error: { code: -32600, message: msg } };
+      if (hasMalformedUnkeyed) {
+        const nullErr: JsonRpcResponse = { jsonrpc: "2.0", id: null, error: { code: -32600, message: msg } };
+        return keyed.length > 0 ? [...keyed, nullErr] : nullErr;
+      }
+      return keyed.length > 0 ? keyed : null;
     }
     const replies = payload
       .map((item) => handleMessage(item, ctx))

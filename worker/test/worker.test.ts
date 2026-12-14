@@ -138,6 +138,49 @@ test("worker handles dual-spec Streamable HTTP /mcp and /mcp/mentorus calls (202
     }),
   );
   assert.equal(notifOnlyBatch.status, 202);
+
+  const primitiveBatch = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Array.from({ length: 21 }, (_, i) => i + 1)),
+    }),
+  );
+  assert.equal(primitiveBatch.status, 200);
+  const primErr = (await primitiveBatch.json()) as { id: null; error?: { code: number } };
+  assert.equal(primErr.id, null);
+  assert.equal(primErr.error?.code, -32600);
+
+  const malformedNoIdBatch = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify([...Array.from({ length: 20 }, () => ({ jsonrpc: "2.0", method: "ping" })), {}]),
+    }),
+  );
+  assert.equal(malformedNoIdBatch.status, 200);
+  const malErr = (await malformedNoIdBatch.json()) as { id: null; error?: { code: number } };
+  assert.equal(malErr.id, null);
+  assert.equal(malErr.error?.code, -32600);
+
+  const mixedBatch = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify([
+        ...Array.from({ length: 19 }, (_, i) => ({ jsonrpc: "2.0", id: i + 1, method: "ping" })),
+        { jsonrpc: "2.0", method: "ping" },
+        {},
+      ]),
+    }),
+  );
+  assert.equal(mixedBatch.status, 200);
+  const mixedErrs = (await mixedBatch.json()) as Array<{ id: number | null; error?: { code: number } }>;
+  assert.equal(mixedErrs.length, 20);
+  assert.deepEqual(
+    mixedErrs.map((e) => e.id),
+    [...Array.from({ length: 19 }, (_, i) => i + 1), null],
+  );
 });
 
 test("tier rubric, 24-month decay, and XSS guard behave correctly", async () => {
