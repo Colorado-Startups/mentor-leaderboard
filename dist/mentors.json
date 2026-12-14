@@ -38,19 +38,19 @@
       ]
     },
     {
-      "id": "commons-on-champa",
-      "name": "Commons on Champa",
-      "website": "https://thecommons.co/",
+      "id": "colorado-bioscience-institute",
+      "name": "Colorado BioScience Institute",
+      "website": "https://www.cobioinstitute.org/",
       "hq_city": "Denver",
-      "region": "photon-mountain",
+      "region": "genome-basin",
       "mentor_type": "civic-nonprofit",
       "focus_areas": [
         "founder-coaching",
-        "community-impact"
+        "go-to-market"
       ],
-      "description": "Denver entrepreneurship campus hosting community office hours and founder mentoring.",
+      "description": "Life sciences workforce and executive mentorship program supporting biotech founders across Colorado.",
       "sources": [
-        "https://thecommons.co/"
+        "https://www.cobioinstitute.org/"
       ]
     },
     {
@@ -67,6 +67,22 @@
       "description": "Denver advising office connecting small businesses and startups with experienced advisors.",
       "sources": [
         "https://www.denversbdc.org/"
+      ]
+    },
+    {
+      "id": "exponential-impact",
+      "name": "Exponential Impact",
+      "website": "https://www.exponentialimpact.com/",
+      "hq_city": "Colorado Springs",
+      "region": "space-peak",
+      "mentor_type": "accelerator-program",
+      "focus_areas": [
+        "founder-coaching",
+        "community-impact"
+      ],
+      "description": "Colorado Springs accelerator and venture studio connecting emerging founders with experienced operator mentors.",
+      "sources": [
+        "https://www.exponentialimpact.com/"
       ]
     },
     {
@@ -179,22 +195,6 @@
       "description": "Denver volunteer mentor chapter offering free advising and small business workshops.",
       "sources": [
         "https://denver.score.org/"
-      ]
-    },
-    {
-      "id": "uncharted",
-      "name": "Uncharted",
-      "website": "https://uncharted.org/",
-      "hq_city": "Denver",
-      "region": "photon-mountain",
-      "mentor_type": "accelerator-program",
-      "focus_areas": [
-        "community-impact",
-        "founder-coaching"
-      ],
-      "description": "Denver social impact accelerator pairing mission driven founders with dedicated mentors.",
-      "sources": [
-        "https://uncharted.org/"
       ]
     },
     {

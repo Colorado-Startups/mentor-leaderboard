@@ -13,6 +13,15 @@ export const SUPPORTED_PROTOCOL_VERSIONS = [
   "2024-11-05",
 ] as const;
 
+export const HTTP_PROTOCOL_VERSIONS = [
+  "2026-07-28",
+  "2025-11-25",
+  "2025-06-18",
+  "2025-03-26",
+] as const;
+
+export const MAX_BATCH_SIZE = 20;
+
 export const REGION_SLUGS = [
   "photon-mountain",
   "space-peak",
@@ -161,25 +170,41 @@ function isRegionSlug(value: string): value is RegionSlug {
   return (REGION_SLUGS as readonly string[]).includes(value);
 }
 
-export function negotiateProtocolVersion(requested: unknown): string {
-  return typeof requested === "string" &&
-    (SUPPORTED_PROTOCOL_VERSIONS as readonly string[]).includes(requested)
-    ? requested
-    : "2025-06-18";
+export function negotiateProtocolVersion(
+  requested: unknown,
+  supported: readonly string[] = SUPPORTED_PROTOCOL_VERSIONS,
+): string {
+  return typeof requested === "string" && supported.includes(requested) ? requested : "2025-06-18";
+}
+
+export interface DispatchContext {
+  readonly protocolVersion?: string;
 }
 
 export function createMentorusCore(
   directory: MentorDirectoryBundle,
   impactKarma: ImpactKarmaSeed,
+  options?: { readonly transport?: "http" | "stdio" },
 ): {
   runTool: (name: unknown, rawArgs: unknown) => Record<string, unknown>;
-  handleMessage: (message: unknown) => JsonRpcResponse | null;
-  handlePayload: (payload: unknown) => JsonRpcResponse | JsonRpcResponse[] | null;
+  handleMessage: (message: unknown, ctx?: DispatchContext) => JsonRpcResponse | null;
+  handlePayload: (payload: unknown, ctx?: DispatchContext) => JsonRpcResponse | JsonRpcResponse[] | null;
 } {
   if (directory.kind !== "honorees" || !Array.isArray(directory.mentors)) {
     throw new Error("Invalid mentor directory bundle");
   }
   const all = directory.mentors;
+  const transport = options?.transport ?? "stdio";
+  const supportedVersions = transport === "http" ? HTTP_PROTOCOL_VERSIONS : SUPPORTED_PROTOCOL_VERSIONS;
+  let sessionProtocolVersion: string | undefined;
+
+  function decorateResult(obj: Record<string, unknown>, isModern: boolean, cacheable: boolean): Record<string, unknown> {
+    if (!isModern) return obj;
+    if (cacheable) {
+      return { ...obj, resultType: "complete", ttlMs: 300_000, cacheScope: "public" };
+    }
+    return { ...obj, resultType: "complete" };
+  }
 
   function runTool(name: unknown, rawArgs: unknown): Record<string, unknown> {
     if (!isToolName(name)) throw new Error("Unknown tool");
@@ -267,7 +292,7 @@ export function createMentorusCore(
     };
   }
 
-  function handleMessage(raw: unknown): JsonRpcResponse | null {
+  function handleMessage(raw: unknown, ctx?: DispatchContext): JsonRpcResponse | null {
     if (!isRecord(raw) || raw.jsonrpc !== "2.0" || typeof raw.method !== "string") {
       const id = isRecord(raw) && raw.id !== undefined ? raw.id : null;
       return { jsonrpc: "2.0", id, error: { code: -32600, message: "Invalid request" } };
@@ -276,38 +301,54 @@ export function createMentorusCore(
 
     const id = raw.id;
     const params = isRecord(raw.params) ? raw.params : undefined;
+    const metaProto =
+      params && isRecord(params._meta) && typeof params._meta["io.modelcontextprotocol/protocolVersion"] === "string"
+        ? params._meta["io.modelcontextprotocol/protocolVersion"]
+        : undefined;
+    let isModern = (ctx?.protocolVersion ?? metaProto ?? (transport === "stdio" ? sessionProtocolVersion : undefined)) === "2026-07-28";
 
     try {
       let result: unknown;
       if (raw.method === "server/discover") {
-        result = {
-          supportedVersions: [...SUPPORTED_PROTOCOL_VERSIONS],
-          capabilities: { tools: {} },
-          instructions: DISCLOSURE,
-          serverInfo: SERVER_INFO,
-          _meta: {
-            "io.modelcontextprotocol/serverInfo": {
-              name: SERVER_INFO.name,
-              title: SERVER_INFO.title,
-              version: SERVER_INFO.version,
-              description: DISCLOSURE,
+        result = decorateResult(
+          {
+            supportedVersions: [...supportedVersions],
+            capabilities: { tools: {} },
+            instructions: DISCLOSURE,
+            serverInfo: SERVER_INFO,
+            _meta: {
+              "io.modelcontextprotocol/serverInfo": {
+                name: SERVER_INFO.name,
+                title: SERVER_INFO.title,
+                version: SERVER_INFO.version,
+                description: DISCLOSURE,
+              },
             },
           },
-        };
+          isModern,
+          true,
+        );
       } else if (raw.method === "initialize") {
-        result = {
-          protocolVersion: negotiateProtocolVersion(params?.protocolVersion),
-          capabilities: { tools: {} },
-          serverInfo: SERVER_INFO,
-          instructions: DISCLOSURE,
-        };
+        const negotiated = negotiateProtocolVersion(params?.protocolVersion, supportedVersions);
+        if (transport === "stdio") sessionProtocolVersion = negotiated;
+        isModern = negotiated === "2026-07-28";
+        result = decorateResult(
+          {
+            protocolVersion: negotiated,
+            capabilities: { tools: {} },
+            serverInfo: SERVER_INFO,
+            instructions: DISCLOSURE,
+          },
+          isModern,
+          false,
+        );
       } else if (raw.method === "ping") {
-        result = {};
+        result = decorateResult({}, isModern, false);
       } else if (raw.method === "tools/list") {
-        result = { tools: TOOLS };
+        result = decorateResult({ tools: TOOLS }, isModern, true);
       } else if (raw.method === "tools/call") {
         const output = runTool(params?.name, params?.arguments ?? {});
-        result = { content: [{ type: "text", text: JSON.stringify(output) }] };
+        result = decorateResult({ content: [{ type: "text", text: JSON.stringify(output) }] }, isModern, false);
       } else {
         return { jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } };
       }
@@ -317,15 +358,24 @@ export function createMentorusCore(
       return {
         jsonrpc: "2.0",
         id,
-        result: { isError: true, content: [{ type: "text", text: `${DISCLOSURE} ${msg}` }] },
+        result: decorateResult({ isError: true, content: [{ type: "text", text: `${DISCLOSURE} ${msg}` }] }, isModern, false),
       };
     }
   }
 
-  function handlePayload(payload: unknown): JsonRpcResponse | JsonRpcResponse[] | null {
-    if (!Array.isArray(payload)) return handleMessage(payload);
-    if (payload.length === 0) return handleMessage(null);
-    const replies = payload.map(handleMessage).filter((item): item is JsonRpcResponse => item !== null);
+  function handlePayload(payload: unknown, ctx?: DispatchContext): JsonRpcResponse | JsonRpcResponse[] | null {
+    if (!Array.isArray(payload)) return handleMessage(payload, ctx);
+    if (payload.length === 0) return handleMessage(null, ctx);
+    if (payload.length > MAX_BATCH_SIZE) {
+      return {
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32600, message: `Batch size exceeds limit of ${MAX_BATCH_SIZE}` },
+      };
+    }
+    const replies = payload
+      .map((item) => handleMessage(item, ctx))
+      .filter((item): item is JsonRpcResponse => item !== null);
     return replies.length > 0 ? replies : null;
   }
 

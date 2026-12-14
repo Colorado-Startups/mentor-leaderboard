@@ -19,6 +19,9 @@ interface JsonRpcReply {
   id: number | null;
   result?: {
     isError?: boolean;
+    resultType?: string;
+    ttlMs?: number;
+    cacheScope?: string;
     protocolVersion?: string;
     supportedVersions?: string[];
     instructions?: string;
@@ -117,15 +120,24 @@ test("stdio Mentorus server answers discovery, tools/list, and read-only mentor 
     const disc = await srv.request("server/discover");
     assert.ok(disc.result?.supportedVersions?.includes("2026-07-28"));
     assert.equal(disc.result?.serverInfo?.name, "mentorus");
+    assert.equal(disc.result?.resultType, undefined);
+
+    const init = await srv.request("initialize", { protocolVersion: "2026-07-28" });
+    assert.equal(init.result?.protocolVersion, "2026-07-28");
+    assert.equal(init.result?.resultType, "complete");
 
     const listed = await srv.request("tools/list");
     assert.equal(listed.result?.tools?.length, 5);
+    assert.equal(listed.result?.resultType, "complete");
+    assert.equal(listed.result?.ttlMs, 300_000);
+    assert.equal(listed.result?.cacheScope, "public");
     assert.deepEqual(listed.result?.tools?.[0]?.inputSchema.properties.region?.enum, [...REGION_SLUGS]);
 
     const searched = await srv.request("tools/call", {
       name: "search_mentors",
       arguments: { region: "therma-mesa" },
     });
+    assert.equal(searched.result?.resultType, "complete");
     const parsed = JSON.parse(searched.result?.content?.[0]?.text ?? "{}") as {
       disclosure: string;
       count: number;

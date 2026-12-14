@@ -58,26 +58,68 @@ test("worker handles dual-spec Streamable HTTP /mcp and /mcp/mentorus calls (202
   assert.equal(discJson.id, "io.github.Colorado-Startups/mentorus");
   assert.ok(discJson.protocols.includes("2026-07-28"));
   assert.ok(discJson.protocols.includes("2025-06-18"));
+  assert.ok(!discJson.protocols.includes("2024-11-05"), "HTTP worker must not advertise unimplemented 2024-11-05 SSE");
 
   const discoverRpc = await app.fetch(
     new Request("https://mentorus.example.com/mcp/mentorus", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "MCP-Protocol-Version": "2026-07-28" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "server/discover" }),
     }),
   );
   assert.equal(discoverRpc.status, 200);
+  const discRpcBody = (await discoverRpc.json()) as {
+    result: { resultType?: string; ttlMs?: number; cacheScope?: string };
+  };
+  assert.equal(discRpcBody.result.resultType, "complete");
+  assert.equal(discRpcBody.result.ttlMs, 300_000);
+  assert.equal(discRpcBody.result.cacheScope, "public");
 
   const rpc = await app.fetch(
     new Request("https://mentorus.example.com/mcp", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "MCP-Protocol-Version": "2026-07-28" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
     }),
   );
   assert.equal(rpc.status, 200);
-  const rpcBody = (await rpc.json()) as { result: { tools: unknown[] } };
+  const rpcBody = (await rpc.json()) as {
+    result: { tools: unknown[]; resultType?: string; ttlMs?: number; cacheScope?: string };
+  };
   assert.equal(rpcBody.result.tools.length, 5);
+  assert.equal(rpcBody.result.resultType, "complete");
+  assert.equal(rpcBody.result.ttlMs, 300_000);
+  assert.equal(rpcBody.result.cacheScope, "public");
+
+  const legacyRpc = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "MCP-Protocol-Version": "2025-06-18" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/list" }),
+    }),
+  );
+  const legacyBody = (await legacyRpc.json()) as { result: Record<string, unknown> };
+  assert.equal("resultType" in legacyBody.result, false);
+
+  const oversized = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "x".repeat(70_000),
+    }),
+  );
+  assert.equal(oversized.status, 413);
+
+  const bigBatch = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Array.from({ length: 21 }, (_, i) => ({ jsonrpc: "2.0", id: i + 1, method: "ping" }))),
+    }),
+  );
+  assert.equal(bigBatch.status, 200);
+  const batchErr = (await bigBatch.json()) as { error?: { code: number } };
+  assert.equal(batchErr.error?.code, -32600);
 });
 
 test("tier rubric, 24-month decay, and XSS guard behave correctly", async () => {

@@ -91,9 +91,9 @@ test("duplicate mentor website host is rejected", () => {
   try {
     cpSync(join(ROOT, "data"), join(folder, "data"), { recursive: true });
     cpSync(join(ROOT, "rubric"), join(folder, "rubric"), { recursive: true });
-    const targetPath = join(folder, "data/mentors/uncharted.yaml");
+    const targetPath = join(folder, "data/mentors/exponential-impact.yaml");
     const updated = readFileSync(targetPath, "utf8").replaceAll(
-      "https://uncharted.org/",
+      "https://www.exponentialimpact.com/",
       "https://denver.score.org/mentors",
     );
     writeFileSync(targetPath, updated, "utf8");

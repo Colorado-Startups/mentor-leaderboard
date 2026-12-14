@@ -8,8 +8,8 @@ import distStats from "../../dist/stats.json" with { type: "json" };
 import {
   createMentorusCore,
   DISCLOSURE,
+  HTTP_PROTOCOL_VERSIONS,
   SERVER_INFO,
-  SUPPORTED_PROTOCOL_VERSIONS,
   type ImpactKarmaSeed,
   type MentorDirectoryBundle,
 } from "../../mcp/core.ts";
@@ -43,7 +43,36 @@ function esc(value: unknown): string {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export const MAX_BODY_BYTES = 65_536;
+
+async function readLimitedText(request: Request, maxBytes = MAX_BODY_BYTES): Promise<string | null> {
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(merged);
 }
 
 function validUrl(url: unknown): string {
@@ -65,7 +94,7 @@ export function renderCoreRegisterHtml(
   const mentors = bundle.mentors ?? [];
   const regionRows = Object.entries(stats.regions ?? {})
     .sort(([a, na], [b, nb]) => nb - na || a.localeCompare(b))
-    .map(([region, n]) => `<tr><td><code>${esc(region)}</code></td><td>${n}</td></tr>`)
+    .map(([region, n]) => `<tr><td><code>${esc(region)}</code></td><td>${esc(n)}</td></tr>`)
     .join("");
   const mentorRows = mentors
     .map((mentor) => {
@@ -126,7 +155,7 @@ export function createWorkerApp(
   stats: StatsBundle = distStats as StatsBundle,
   impactKarma: ImpactKarmaSeed = distImpactKarma as ImpactKarmaSeed,
 ) {
-  const core = createMentorusCore(bundle, impactKarma);
+  const core = createMentorusCore(bundle, impactKarma, { transport: "http" });
 
   return {
     async fetch(request: Request): Promise<Response> {
@@ -180,7 +209,7 @@ export function createWorkerApp(
               name: SERVER_INFO.name,
               title: SERVER_INFO.title,
               transport: "streamable-http",
-              protocols: [...SUPPORTED_PROTOCOL_VERSIONS],
+              protocols: [...HTTP_PROTOCOL_VERSIONS],
               mcp: `${url.origin}/mcp/mentorus`,
               instructions: DISCLOSURE,
               readOnly: true,
@@ -189,16 +218,24 @@ export function createWorkerApp(
           );
         }
         if (request.method === "POST") {
+          const rawBody = await readLimitedText(request);
+          if (rawBody === null) {
+            return new Response(
+              JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request body too large" } }),
+              { status: 413, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS } },
+            );
+          }
           let message: unknown;
           try {
-            message = JSON.parse(await request.text());
+            message = JSON.parse(rawBody);
           } catch {
             return new Response(
               JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }),
               { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS } },
             );
           }
-          const out = core.handlePayload(message);
+          const protocolVersion = request.headers.get("mcp-protocol-version")?.trim() || undefined;
+          const out = core.handlePayload(message, { protocolVersion });
           if (out === null) {
             return new Response(null, { status: 202, headers: CORS_HEADERS });
           }

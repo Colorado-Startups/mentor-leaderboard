@@ -3,8 +3,9 @@
   "mentor_count": 14,
   "regions": {
     "fusion-canyon": 2,
-    "photon-mountain": 9,
-    "space-peak": 2,
+    "genome-basin": 1,
+    "photon-mountain": 7,
+    "space-peak": 3,
     "therma-mesa": 1
   },
   "mentor_types": {

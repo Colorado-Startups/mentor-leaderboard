@@ -1,0 +1,12 @@
+id: colorado-bioscience-institute
+name: "Colorado BioScience Institute"
+website: "https://www.cobioinstitute.org/"
+hq_city: "Denver"
+region: genome-basin
+mentor_type: civic-nonprofit
+focus_areas:
+  - "founder-coaching"
+  - "go-to-market"
+description: "Life sciences workforce and executive mentorship program supporting biotech founders across Colorado."
+sources:
+  - "https://www.cobioinstitute.org/"
