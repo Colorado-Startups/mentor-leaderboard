@@ -1,0 +1,12 @@
+id: larimer-small-business-development-center
+name: "Larimer Small Business Development Center"
+website: "https://larimersbdc.org/"
+hq_city: "Fort Collins"
+region: fusion-canyon
+mentor_type: sbdc-office
+focus_areas:
+  - "founder-coaching"
+  - "office-hours"
+description: "Fort Collins advisory center offering confidential business advising and founder workshops."
+sources:
+  - "https://larimersbdc.org/"

@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+// Unit tests for the Mentorus Cloudflare Worker (Core-Register UI, JSON feeds, dual-spec /mcp, and tiers).
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+import type { ImpactKarmaSeed, MentorDirectoryBundle } from "../../mcp/core.ts";
+import { createWorkerApp, type StatsBundle } from "../src/index.ts";
+import { isTierPublic, recencyDecayWeight, tierForScore } from "../src/tiers.ts";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const distMentors = JSON.parse(readFileSync(path.join(root, "dist/mentors.json"), "utf8")) as MentorDirectoryBundle;
+const distStats = JSON.parse(readFileSync(path.join(root, "dist/stats.json"), "utf8")) as StatsBundle;
+const distKarma = JSON.parse(readFileSync(path.join(root, "dist/impact-karma.json"), "utf8")) as ImpactKarmaSeed;
+
+test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles", async () => {
+  const app = createWorkerApp(distMentors, distStats, distKarma);
+  const html = await (await app.fetch(new Request("https://mentorus.example.com/"))).text();
+  assert.match(html, /Colorado Mentor Leaderboard/);
+  assert.match(html, /Core-Register UI only/);
+  assert.match(html, /Mentorus is an AI agent run by Colorado Startups/);
+  assert.match(html, /#001970/);
+  assert.ok(!/<img|<svg/i.test(html), "Core-Register UI must include zero keeper art beside mentor marks");
+  assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
+
+  const mentorsRes = await app.fetch(new Request("https://mentorus.example.com/mentors.json"));
+  assert.equal(mentorsRes.status, 200);
+  const payload = (await mentorsRes.json()) as MentorDirectoryBundle;
+  assert.ok(Array.isArray(payload.mentors) && payload.mentors.length >= 14);
+
+  const statsRes = await app.fetch(new Request("https://mentorus.example.com/stats.json"));
+  assert.equal(statsRes.status, 200);
+
+  const karmaRes = await app.fetch(new Request("https://mentorus.example.com/impact-karma.json"));
+  assert.equal(karmaRes.status, 200);
+
+  const rfcRes = await app.fetch(
+    new Request("https://mentorus.example.com/.well-known/oauth-protected-resource"),
+  );
+  assert.equal(rfcRes.status, 200);
+  const rfcBody = (await rfcRes.json()) as { resource: string; scopes_supported: string[] };
+  assert.equal(rfcBody.resource, "https://mentorus.example.com/mcp/mentorus");
+  assert.deepEqual(rfcBody.scopes_supported, ["mcp:read"]);
+
+  const sseRes = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", { headers: { Accept: "text/event-stream" } }),
+  );
+  assert.equal(sseRes.status, 405);
+});
+
+test("worker handles dual-spec Streamable HTTP /mcp and /mcp/mentorus calls (2026-07-28 + 2025-06-18)", async () => {
+  const app = createWorkerApp(distMentors, distStats, distKarma);
+  const disc = await app.fetch(new Request("https://mentorus.example.com/mcp/mentorus"));
+  assert.equal(disc.status, 200);
+  const discJson = (await disc.json()) as { id: string; protocols: string[] };
+  assert.equal(discJson.id, "io.github.Colorado-Startups/mentorus");
+  assert.ok(discJson.protocols.includes("2026-07-28"));
+  assert.ok(discJson.protocols.includes("2025-06-18"));
+
+  const discoverRpc = await app.fetch(
+    new Request("https://mentorus.example.com/mcp/mentorus", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "server/discover" }),
+    }),
+  );
+  assert.equal(discoverRpc.status, 200);
+
+  const rpc = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+    }),
+  );
+  assert.equal(rpc.status, 200);
+  const rpcBody = (await rpc.json()) as { result: { tools: unknown[] } };
+  assert.equal(rpcBody.result.tools.length, 5);
+});
+
+test("tier rubric, 24-month decay, and XSS guard behave correctly", async () => {
+  assert.equal(tierForScore(4.6).id, "peak-backer");
+  assert.equal(tierForScore(2.2).id, "rocky-path");
+  assert.equal(recencyDecayWeight(24), 0.5);
+  assert.equal(isTierPublic(tierForScore(4.6), 4), false);
+  assert.equal(isTierPublic(tierForScore(4.6), 5), true);
+  assert.equal(isTierPublic(tierForScore(2.2), 10, "top-public"), false);
+  assert.equal(isTierPublic(tierForScore(2.2), 10, "full-public"), true);
+
+  const app = createWorkerApp(
+    {
+      edition: "2026-directory",
+      kind: "honorees",
+      mentors: [
+        {
+          id: "xss-mentor",
+          name: "Unsafe Test",
+          website: "javascript:alert(1)",
+          hq_city: "Denver",
+          region: "photon-mountain",
+          mentor_type: "mentor-network",
+          focus_areas: ["founder-coaching"],
+          description: "Test entry.",
+          sources: ["https://mentor.example.com/"],
+        },
+      ],
+    },
+    {
+      edition: "2026-directory",
+      mentor_count: 1,
+      regions: { "photon-mountain": 1 },
+      mentor_types: { "mentor-network": 1 },
+    },
+    distKarma,
+  );
+  const html = await (await app.fetch(new Request("https://mentorus.example.com/"))).text();
+  assert.ok(!html.includes("javascript:alert(1)"));
+});

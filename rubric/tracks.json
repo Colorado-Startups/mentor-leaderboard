@@ -1,0 +1,124 @@
+{
+  "core_register_ui": true,
+  "keeper": {
+    "id": "mentorus",
+    "name": "Mentorus",
+    "disclosure": "Mentorus is an AI agent run by Colorado Startups."
+  },
+  "tracks": [
+    {
+      "id": "time-mentored-hours",
+      "title": "Past-Year Verified Time Mentored",
+      "kind": "verified",
+      "window_years": 1,
+      "metric": "verified_hours_mentored_in_colorado_startup_community",
+      "unit": "hours",
+      "scope_rule": "Only verified past-year mentoring hours, office hours, and structured cohort guidance supporting Colorado founders qualify; raw logs and private calendar notes never enter git.",
+      "collection_month": "March",
+      "collection": "Private D1 form",
+      "verification": "Paul verifies qualifying mentorship logs before ranking.",
+      "announcement": "Early April",
+      "raw_logs_purge_days_after_publish": 90,
+      "ranking": "Descending verified Time Mentored (# hours) only; zero unverified hour claims or private calendar logs."
+    },
+    {
+      "id": "impact-karma",
+      "title": "Impact Karma",
+      "kind": "community-rated",
+      "rating_scale": {
+        "min": 1,
+        "max": 5
+      },
+      "verification": [
+        "Cloudflare Turnstile",
+        "One-click email verification"
+      ],
+      "min_public_ratings": 5,
+      "visibility_mode": "top-public",
+      "recency_decay_half_life_months": 24,
+      "bayesian": {
+        "m": 10,
+        "prior_mean": 3.0
+      },
+      "criteria": [
+        {
+          "id": "world_impact",
+          "title": "World Impact, Goodwill & Community Benefit",
+          "weight": 0.2
+        },
+        {
+          "id": "goodwill_generosity",
+          "title": "Generosity & No-Strings Help",
+          "weight": 0.2
+        },
+        {
+          "id": "founder_benefit",
+          "title": "Clear Founder Benefit & Outcomes",
+          "weight": 0.15
+        },
+        {
+          "id": "actionable_guidance",
+          "title": "Practical, Specific Guidance",
+          "weight": 0.15
+        },
+        {
+          "id": "colorado_commitment",
+          "title": "Colorado Ecosystem Commitment",
+          "weight": 0.1
+        },
+        {
+          "id": "responsiveness",
+          "title": "Responsiveness & Follow-Through",
+          "weight": 0.1
+        },
+        {
+          "id": "inclusivity_trust",
+          "title": "Trust, Candor & Inclusivity",
+          "weight": 0.1
+        }
+      ],
+      "tiers": [
+        {
+          "id": "peak-backer",
+          "label": "Peak Backer",
+          "min": 4.3,
+          "max": 5.0,
+          "tone": "positive",
+          "public_default": true
+        },
+        {
+          "id": "basecamp-ally",
+          "label": "Basecamp Ally",
+          "min": 3.6,
+          "max": 4.29,
+          "tone": "positive",
+          "public_default": true
+        },
+        {
+          "id": "trail-partner",
+          "label": "Trail Partner",
+          "min": 2.8,
+          "max": 3.59,
+          "tone": "neutral",
+          "public_default": true
+        },
+        {
+          "id": "rocky-path",
+          "label": "Rocky Path",
+          "min": 2.0,
+          "max": 2.79,
+          "tone": "caution",
+          "public_default": false
+        },
+        {
+          "id": "greedy-goblin",
+          "label": "Greedy Goblin",
+          "min": 1.0,
+          "max": 1.99,
+          "tone": "caution",
+          "public_default": false
+        }
+      ]
+    }
+  ]
+}

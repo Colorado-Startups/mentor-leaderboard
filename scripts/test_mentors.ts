@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+// Unit tests for Mentor Leaderboard directory, past-year Time Mentored (# hours) rubric, and Impact Karma scoring.
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+
+import {
+  AGGREGATORS,
+  bayesianScore,
+  build,
+  CRITERIA,
+  decayedWeightedMean,
+  eligibleImpactKarma,
+  firstPartyHost,
+  isTierPublic,
+  loadYaml,
+  recencyDecayWeight,
+  REGION_SLUGS,
+  ROOT,
+  tierForScore,
+  validateEdition,
+  validateMentor,
+  validateTracks,
+  type MentorRecord,
+} from "./validate_and_build.ts";
+
+const sampleRecord = loadYaml(join(ROOT, "data/mentors/score-denver.yaml"));
+const tracksDoc = JSON.parse(readFileSync(join(ROOT, "rubric/tracks.json"), "utf8")) as Record<string, unknown>;
+
+function clone<T>(value: T): T {
+  return structuredClone(value);
+}
+
+test("mentor catalog build and schema validation (14+ verified mentor programs)", () => {
+  const count = build(ROOT, { check: true });
+  assert.ok(count >= 14, `expected at least 14 mentors, got ${count}`);
+  assert.equal(validateMentor(sampleRecord, "score-denver.yaml"), "denver.score.org");
+
+  const badCases: Array<[string, unknown]> = [
+    ["mentor_type", "unknown"],
+    ["focus_areas", ["pay-to-play"]],
+    ["description", "Mentored 3 startups."],
+    ["description", "No trailing period"],
+  ];
+  for (const [field, bad] of badCases) {
+    const record = clone(sampleRecord);
+    record[field] = bad;
+    assert.throws(() => validateMentor(record, "score-denver.yaml"), Error, field);
+  }
+});
+
+test("locked region slugs cover all 6 corridors plus elsewhere", () => {
+  const expected = new Set([
+    "photon-mountain",
+    "space-peak",
+    "fusion-canyon",
+    "genome-basin",
+    "aero-plateau",
+    "therma-mesa",
+    "elsewhere",
+  ]);
+  assert.deepEqual(REGION_SLUGS, expected);
+  for (const slug of [...expected].sort()) {
+    const record = clone(sampleRecord);
+    record.region = slug;
+    assert.equal(validateMentor(record, "score-denver.yaml"), "denver.score.org");
+  }
+  for (const bad of ["front-range", "", ["photon-mountain"]]) {
+    const record = clone(sampleRecord);
+    record.region = bad;
+    assert.throws(() => validateMentor(record, "score-denver.yaml"), Error);
+  }
+});
+
+test("aggregators forbidden and first-party HTTPS domain enforced", () => {
+  for (const host of AGGREGATORS) {
+    const record = clone(sampleRecord);
+    record.sources = [`https://www.${host}/in/score-denver`];
+    assert.throws(() => validateMentor(record, "score-denver.yaml"), Error, host);
+  }
+  const wrongDomain = clone(sampleRecord);
+  wrongDomain.sources = ["https://other-mentor.invalid/"];
+  assert.throws(() => validateMentor(wrongDomain, "score-denver.yaml"), Error);
+  assert.throws(() => firstPartyHost("http://denver.score.org/"), Error);
+});
+
+test("duplicate mentor website host is rejected", () => {
+  const folder = mkdtempSync(join(tmpdir(), "mentor-dup-"));
+  try {
+    cpSync(join(ROOT, "data"), join(folder, "data"), { recursive: true });
+    cpSync(join(ROOT, "rubric"), join(folder, "rubric"), { recursive: true });
+    const targetPath = join(folder, "data/mentors/uncharted.yaml");
+    const updated = readFileSync(targetPath, "utf8").replaceAll(
+      "https://uncharted.org/",
+      "https://denver.score.org/mentors",
+    );
+    writeFileSync(targetPath, updated, "utf8");
+    assert.throws(() => build(folder, { check: true }), /duplicate mentor website host/);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test("rubric tracks, Bayesian world-impact karma math, and edition validation hold", () => {
+  const validated = validateTracks(tracksDoc);
+  assert.equal(validated.tracks[0].window_years, 1);
+  assert.equal(validated.tracks[0].unit, "hours");
+  assert.equal(Object.values(CRITERIA).reduce((a, b) => a + b, 0), 100);
+
+  const highScore = eligibleImpactKarma(
+    Array.from({ length: 6 }, () => ({
+      monthsAgo: 0,
+      ratings: {
+        world_impact: 5,
+        goodwill_generosity: 5,
+        founder_benefit: 5,
+        actionable_guidance: 5,
+        colorado_commitment: 5,
+        responsiveness: 5,
+        inclusivity_trust: 5,
+      },
+    })),
+    tracksDoc,
+  );
+  assert.ok(highScore !== null);
+  assert.equal(highScore.tier.id, "basecamp-ally");
+  assert.equal(Math.round(bayesianScore(5, 6, 10, 3) * 1000) / 1000, highScore.score);
+  assert.equal(recencyDecayWeight(24), 0.5);
+  assert.equal(decayedWeightedMean([]), null);
+  assert.equal(tierForScore(4.6).id, "peak-backer");
+  assert.equal(isTierPublic(tierForScore(2.2), 10, "top-public"), false);
+
+  const edition = loadYaml(join(ROOT, "data/editions/2026-directory.yaml"));
+  const mentors = { [String(sampleRecord.id)]: sampleRecord as unknown as MentorRecord };
+  assert.throws(() => validateEdition(edition, mentors), /alphabetically/);
+});
