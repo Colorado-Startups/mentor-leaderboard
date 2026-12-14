@@ -292,13 +292,10 @@ export function loadYaml(path: string): Record<string, unknown> {
 }
 
 export const APPROVED_PUBLIC_GEO_HOSTS = new Set([
-  "boulderchamber.com",
   "coloradogives.org",
   "denverchamber.org",
-  "frontrange.edu",
   "innosphere.org",
-  "littletonco.gov",
-  "uccs.edu",
+  "sbdc.colorado.gov",
 ]);
 
 function isApprovedGeoHost(geoHost: string, websiteHost: string): boolean {

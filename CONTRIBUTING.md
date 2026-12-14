@@ -6,7 +6,7 @@ Thank you for helping keep the Colorado Mentor Leaderboard accurate and transpar
 
 | Rule | Detail |
 | --- | --- |
-| First-party HTTPS | Mentor records under `data/mentors/` must cite official first-party HTTPS websites only. |
+| First-party HTTPS | Mentor records under `data/mentors/` must cite official first-party HTTPS websites in `sources`. Optional `geo_source` may cite the mentor's own domain or a verified official/government public record allowlisted in `APPROVED_PUBLIC_GEO_HOSTS`. |
 | No private data | Never commit session logs, calendar invites, email addresses, or unverified hour figures. |
 | Core-Register UI | Keep public mentor pages strictly core-register UI with zero keeper art beside mentor marks. |
 | Commit sign-off | Sign off every commit with `git commit -s` for the DCO check. |

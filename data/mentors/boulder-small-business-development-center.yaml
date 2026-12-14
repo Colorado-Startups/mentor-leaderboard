@@ -10,7 +10,7 @@ focus_areas:
 description: "Boulder advisory center providing free business consulting and founder mentoring."
 sources:
   - "https://bouldersbdc.com/"
-address: "1500 Pearl St, Suite 300, Boulder, Colorado 80302"
-lat: 40.018665
-lon: -105.27597
-geo_source: "https://boulderchamber.com/directory/boulder-sbdc-2470"
+address: "1777 Broadway, Boulder, Colorado 80302"
+lat: 40.015558
+lon: -105.279297
+geo_source: "https://sbdc.colorado.gov/boulder"

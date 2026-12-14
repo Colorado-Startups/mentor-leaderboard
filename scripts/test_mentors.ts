@@ -138,13 +138,25 @@ test("rubric tracks, Bayesian world-impact karma math, and edition validation ho
 
 test("optional geo fields validate approved public geo_source hosts and reject unapproved hosts", () => {
   const rec = clone(sampleRecord);
-  rec.address = "721 19th St, Room 426, Denver, Colorado 80202";
-  rec.lat = 39.7445;
-  rec.lon = -104.987;
-  rec.geo_source = "https://www.littletonco.gov/Business/Business-Support-and-Resources";
+  rec.address = "1777 Broadway, Boulder, Colorado 80302";
+  rec.lat = 40.015558;
+  rec.lon = -105.279297;
+  rec.geo_source = "https://sbdc.colorado.gov/boulder";
   assert.equal(validateMentor(rec, "score-denver.yaml"), "denver.score.org");
 
   const badGeo = clone(rec);
   badGeo.geo_source = "https://other-unapproved.invalid/profile";
   assert.throws(() => validateMentor(badGeo, "score-denver.yaml"), /geo_source must be an official mentor or public record/);
+
+  const thirdPartySource = clone(rec);
+  thirdPartySource.sources = ["https://sbdc.colorado.gov/boulder"];
+  assert.throws(() => validateMentor(thirdPartySource, "score-denver.yaml"), /sources must be official mentor domains/);
+
+  const unpaired = clone(rec);
+  delete unpaired.lat;
+  assert.throws(() => validateMentor(unpaired, "score-denver.yaml"), /lat and lon must appear together/);
+
+  const badLat = clone(rec);
+  badLat.lat = 95;
+  assert.throws(() => validateMentor(badLat, "score-denver.yaml"), /invalid lat/);
 });
