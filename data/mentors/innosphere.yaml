@@ -10,3 +10,7 @@ focus_areas:
 description: "Fort Collins science incubator supporting Colorado deep tech founders with mentor teams."
 sources:
   - "https://innosphereventures.org/"
+address: "320 East Vine Drive, Suite 101, Fort Collins, Colorado 80524"
+lat: 40.596189
+lon: -105.073147
+geo_source: "https://innosphere.org/"

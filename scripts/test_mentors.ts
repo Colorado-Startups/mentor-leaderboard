@@ -92,10 +92,9 @@ test("duplicate mentor website host is rejected", () => {
     cpSync(join(ROOT, "data"), join(folder, "data"), { recursive: true });
     cpSync(join(ROOT, "rubric"), join(folder, "rubric"), { recursive: true });
     const targetPath = join(folder, "data/mentors/exponential-impact.yaml");
-    const updated = readFileSync(targetPath, "utf8").replaceAll(
-      "https://www.exponentialimpact.com/",
-      "https://denver.score.org/mentors",
-    );
+    const updated = readFileSync(targetPath, "utf8")
+      .replaceAll("https://www.exponentialimpact.com/", "https://denver.score.org/mentors")
+      .replaceAll("https://exponentialimpact.com/privacy-policy/", "https://denver.score.org/privacy-policy/");
     writeFileSync(targetPath, updated, "utf8");
     assert.throws(() => build(folder, { check: true }), /duplicate mentor website host/);
   } finally {
@@ -135,4 +134,29 @@ test("rubric tracks, Bayesian world-impact karma math, and edition validation ho
   const edition = loadYaml(join(ROOT, "data/editions/2026-directory.yaml"));
   const mentors = { [String(sampleRecord.id)]: sampleRecord as unknown as MentorRecord };
   assert.throws(() => validateEdition(edition, mentors), /alphabetically/);
+});
+
+test("optional geo fields validate approved public geo_source hosts and reject unapproved hosts", () => {
+  const rec = clone(sampleRecord);
+  rec.address = "1777 Broadway, Boulder, Colorado 80302";
+  rec.lat = 40.015558;
+  rec.lon = -105.279297;
+  rec.geo_source = "https://sbdc.colorado.gov/boulder";
+  assert.equal(validateMentor(rec, "score-denver.yaml"), "denver.score.org");
+
+  const badGeo = clone(rec);
+  badGeo.geo_source = "https://other-unapproved.invalid/profile";
+  assert.throws(() => validateMentor(badGeo, "score-denver.yaml"), /geo_source must be an official mentor or public record/);
+
+  const thirdPartySource = clone(rec);
+  thirdPartySource.sources = ["https://sbdc.colorado.gov/boulder"];
+  assert.throws(() => validateMentor(thirdPartySource, "score-denver.yaml"), /sources must be official mentor domains/);
+
+  const unpaired = clone(rec);
+  delete unpaired.lat;
+  assert.throws(() => validateMentor(unpaired, "score-denver.yaml"), /lat and lon must appear together/);
+
+  const badLat = clone(rec);
+  badLat.lat = 95;
+  assert.throws(() => validateMentor(badLat, "score-denver.yaml"), /invalid lat/);
 });

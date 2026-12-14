@@ -10,3 +10,7 @@ focus_areas:
 description: "Colorado Springs accelerator and venture studio connecting emerging founders with experienced operator mentors."
 sources:
   - "https://www.exponentialimpact.com/"
+address: "3650 N Nevada Ave, Colorado Springs, Colorado 80907"
+lat: 38.883674
+lon: -104.818977
+geo_source: "https://exponentialimpact.com/privacy-policy/"

@@ -10,3 +10,7 @@ focus_areas:
 description: "Denver advising office connecting small businesses and startups with experienced advisors."
 sources:
   - "https://www.denversbdc.org/"
+address: "1445 Market St, Denver, Colorado 80202"
+lat: 39.748457
+lon: -105.000203
+geo_source: "https://denverchamber.org/portfolio/sbdc-small-business-development-center/"

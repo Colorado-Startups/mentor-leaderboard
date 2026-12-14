@@ -10,3 +10,7 @@ focus_areas:
 description: "Fort Collins advisory center offering confidential business advising and founder workshops."
 sources:
   - "https://larimersbdc.org/"
+address: "4616 S. Shields St, Blanca Peak 151, Fort Collins, Colorado 80526"
+lat: 40.523052
+lon: -105.096066
+geo_source: "https://sbdc.colorado.gov/larimer"
