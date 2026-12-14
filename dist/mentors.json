@@ -19,7 +19,11 @@
       "description": "Boulder advisory center providing free business consulting and founder mentoring.",
       "sources": [
         "https://bouldersbdc.com/"
-      ]
+      ],
+      "address": "1500 Pearl St, Suite 300, Boulder, Colorado 80302",
+      "lat": 40.018665,
+      "lon": -105.27597,
+      "geo_source": "https://boulderchamber.com/directory/boulder-sbdc-2470"
     },
     {
       "id": "catalyze-cu",
@@ -35,7 +39,11 @@
       "description": "Boulder university accelerator pairing university ventures with experienced founder mentors.",
       "sources": [
         "https://www.colorado.edu/catalyzecu/"
-      ]
+      ],
+      "address": "1111 Regent Drive, Boulder, Colorado 80309",
+      "lat": 40.003791,
+      "lon": -105.26741,
+      "geo_source": "https://www.colorado.edu/catalyzecu/"
     },
     {
       "id": "colorado-bioscience-institute",
@@ -51,7 +59,11 @@
       "description": "Life sciences workforce and executive mentorship program supporting biotech founders across Colorado.",
       "sources": [
         "https://www.cobioinstitute.org/"
-      ]
+      ],
+      "address": "600 Grant St, Suite 306, Denver, Colorado 80203",
+      "lat": 39.725686,
+      "lon": -104.983545,
+      "geo_source": "https://www.coloradogives.org/organization/Colorado-BioScience-Institute"
     },
     {
       "id": "denver-metro-small-business-development-center",
@@ -67,7 +79,11 @@
       "description": "Denver advising office connecting small businesses and startups with experienced advisors.",
       "sources": [
         "https://www.denversbdc.org/"
-      ]
+      ],
+      "address": "1445 Market St, Denver, Colorado 80202",
+      "lat": 39.748457,
+      "lon": -105.000203,
+      "geo_source": "https://denverchamber.org/portfolio/sbdc-small-business-development-center/"
     },
     {
       "id": "exponential-impact",
@@ -83,7 +99,11 @@
       "description": "Colorado Springs accelerator and venture studio connecting emerging founders with experienced operator mentors.",
       "sources": [
         "https://www.exponentialimpact.com/"
-      ]
+      ],
+      "address": "3650 N Nevada Ave, Colorado Springs, Colorado 80907",
+      "lat": 38.883674,
+      "lon": -104.818977,
+      "geo_source": "https://exponentialimpact.com/privacy-policy/"
     },
     {
       "id": "founders-network",
@@ -115,7 +135,11 @@
       "description": "Fort Collins science incubator supporting Colorado deep tech founders with mentor teams.",
       "sources": [
         "https://innosphereventures.org/"
-      ]
+      ],
+      "address": "320 East Vine Drive, Suite 101, Fort Collins, Colorado 80524",
+      "lat": 40.596189,
+      "lon": -105.073147,
+      "geo_source": "https://innosphere.org/"
     },
     {
       "id": "larimer-small-business-development-center",
@@ -131,7 +155,11 @@
       "description": "Fort Collins advisory center offering confidential business advising and founder workshops.",
       "sources": [
         "https://larimersbdc.org/"
-      ]
+      ],
+      "address": "4616 S. Shields St, Blanca Peak 151, Fort Collins, Colorado 80526",
+      "lat": 40.523052,
+      "lon": -105.096066,
+      "geo_source": "https://www.frontrange.edu/programs-and-courses/continuing-education/small-business-entrepreneur-support.html"
     },
     {
       "id": "scale-to-1m-startup-program",
@@ -147,7 +175,11 @@
       "description": "Colorado Springs pre accelerator pairing early founders with dedicated executive mentors.",
       "sources": [
         "https://ventureattractor.org/scale-to-1million/"
-      ]
+      ],
+      "address": "1420 Austin Bluffs Parkway, Colorado Springs, Colorado 80918",
+      "lat": 38.891238,
+      "lon": -104.800012,
+      "geo_source": "https://www.uccs.edu/epiic"
     },
     {
       "id": "scape",
@@ -163,7 +195,11 @@
       "description": "Durango accelerator and mentor network helping Southwest Colorado ventures grow.",
       "sources": [
         "https://www.goscape.org/"
-      ]
+      ],
+      "address": "835 Main Ave, Main Mall Ste. 225, Durango, Colorado 81301",
+      "lat": 37.272723,
+      "lon": -107.881003,
+      "geo_source": "https://www.goscape.org/"
     },
     {
       "id": "score-colorado-springs",
@@ -195,7 +231,11 @@
       "description": "Denver volunteer mentor chapter offering free advising and small business workshops.",
       "sources": [
         "https://denver.score.org/"
-      ]
+      ],
+      "address": "721 19th St, Room 426, Denver, Colorado 80202",
+      "lat": 39.748181,
+      "lon": -104.988729,
+      "geo_source": "https://www.littletonco.gov/Business/Business-Support-and-Resources/Business-Start-Up-Assistance-Classes"
     },
     {
       "id": "unreasonable-group",
@@ -211,7 +251,11 @@
       "description": "Boulder global fellowship connecting growth stage impact entrepreneurs with seasoned mentors.",
       "sources": [
         "https://unreasonablegroup.com/"
-      ]
+      ],
+      "address": "2101 Pearl St, Boulder, Colorado 80302",
+      "lat": 40.020384,
+      "lon": -105.26814,
+      "geo_source": "https://unreasonablegroup.com/"
     },
     {
       "id": "watson-institute",
@@ -227,7 +271,11 @@
       "description": "Boulder social impact fellowship offering training, mentors, and community support.",
       "sources": [
         "https://watson.is/"
-      ]
+      ],
+      "address": "4845 Pearl E. Circle, Suite 101, Boulder, Colorado 80301",
+      "lat": 40.021253,
+      "lon": -105.239681,
+      "geo_source": "https://watson.is/"
     }
   ]
 }

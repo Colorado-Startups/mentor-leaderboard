@@ -10,3 +10,7 @@ focus_areas:
 description: "Colorado Springs pre accelerator pairing early founders with dedicated executive mentors."
 sources:
   - "https://ventureattractor.org/scale-to-1million/"
+address: "1420 Austin Bluffs Parkway, Colorado Springs, Colorado 80918"
+lat: 38.891238
+lon: -104.800012
+geo_source: "https://www.uccs.edu/epiic"

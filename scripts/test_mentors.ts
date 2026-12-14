@@ -92,10 +92,9 @@ test("duplicate mentor website host is rejected", () => {
     cpSync(join(ROOT, "data"), join(folder, "data"), { recursive: true });
     cpSync(join(ROOT, "rubric"), join(folder, "rubric"), { recursive: true });
     const targetPath = join(folder, "data/mentors/exponential-impact.yaml");
-    const updated = readFileSync(targetPath, "utf8").replaceAll(
-      "https://www.exponentialimpact.com/",
-      "https://denver.score.org/mentors",
-    );
+    const updated = readFileSync(targetPath, "utf8")
+      .replaceAll("https://www.exponentialimpact.com/", "https://denver.score.org/mentors")
+      .replaceAll("https://exponentialimpact.com/privacy-policy/", "https://denver.score.org/privacy-policy/");
     writeFileSync(targetPath, updated, "utf8");
     assert.throws(() => build(folder, { check: true }), /duplicate mentor website host/);
   } finally {
@@ -135,4 +134,17 @@ test("rubric tracks, Bayesian world-impact karma math, and edition validation ho
   const edition = loadYaml(join(ROOT, "data/editions/2026-directory.yaml"));
   const mentors = { [String(sampleRecord.id)]: sampleRecord as unknown as MentorRecord };
   assert.throws(() => validateEdition(edition, mentors), /alphabetically/);
+});
+
+test("optional geo fields validate approved public geo_source hosts and reject unapproved hosts", () => {
+  const rec = clone(sampleRecord);
+  rec.address = "721 19th St, Room 426, Denver, Colorado 80202";
+  rec.lat = 39.7445;
+  rec.lon = -104.987;
+  rec.geo_source = "https://www.littletonco.gov/Business/Business-Support-and-Resources";
+  assert.equal(validateMentor(rec, "score-denver.yaml"), "denver.score.org");
+
+  const badGeo = clone(rec);
+  badGeo.geo_source = "https://other-unapproved.invalid/profile";
+  assert.throws(() => validateMentor(badGeo, "score-denver.yaml"), /geo_source must be an official mentor or public record/);
 });
