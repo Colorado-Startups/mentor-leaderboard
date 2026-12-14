@@ -114,12 +114,30 @@ test("worker handles dual-spec Streamable HTTP /mcp and /mcp/mentorus calls (202
     new Request("https://mentorus.example.com/mcp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Array.from({ length: 21 }, (_, i) => ({ jsonrpc: "2.0", id: i + 1, method: "ping" }))),
+      body: JSON.stringify([
+        ...Array.from({ length: 20 }, (_, i) => ({ jsonrpc: "2.0", id: i + 1, method: "ping" })),
+        { jsonrpc: "2.0", method: "notifications/initialized" },
+      ]),
     }),
   );
   assert.equal(bigBatch.status, 200);
-  const batchErr = (await bigBatch.json()) as { error?: { code: number } };
-  assert.equal(batchErr.error?.code, -32600);
+  const batchErrs = (await bigBatch.json()) as Array<{ id: number; error?: { code: number } }>;
+  assert.equal(Array.isArray(batchErrs), true);
+  assert.equal(batchErrs.length, 20);
+  assert.deepEqual(
+    batchErrs.map((e) => e.id),
+    Array.from({ length: 20 }, (_, i) => i + 1),
+  );
+  assert.ok(batchErrs.every((e) => e.error?.code === -32600));
+
+  const notifOnlyBatch = await app.fetch(
+    new Request("https://mentorus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Array.from({ length: 21 }, () => ({ jsonrpc: "2.0", method: "ping" }))),
+    }),
+  );
+  assert.equal(notifOnlyBatch.status, 202);
 });
 
 test("tier rubric, 24-month decay, and XSS guard behave correctly", async () => {

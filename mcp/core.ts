@@ -367,11 +367,15 @@ export function createMentorusCore(
     if (!Array.isArray(payload)) return handleMessage(payload, ctx);
     if (payload.length === 0) return handleMessage(null, ctx);
     if (payload.length > MAX_BATCH_SIZE) {
-      return {
-        jsonrpc: "2.0",
-        id: null,
-        error: { code: -32600, message: `Batch size exceeds limit of ${MAX_BATCH_SIZE}` },
-      };
+      const msg = `Batch size exceeds limit of ${MAX_BATCH_SIZE}`;
+      const keyed: JsonRpcResponse[] = [];
+      for (const item of payload) {
+        if (isRecord(item) && item.id !== undefined) {
+          keyed.push({ jsonrpc: "2.0", id: item.id, error: { code: -32600, message: msg } });
+        }
+      }
+      if (keyed.length > 0) return keyed;
+      return payload.every(isRecord) ? null : { jsonrpc: "2.0", id: null, error: { code: -32600, message: msg } };
     }
     const replies = payload
       .map((item) => handleMessage(item, ctx))
