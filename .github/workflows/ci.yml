@@ -26,12 +26,10 @@ jobs:
         data/**
         dist/**
         rubric/**
-        docs/**
         **/*.md
         package.json
         package-lock.json
         tsconfig.json
-        server.json
         .github/workflows/ci.yml
       standard-paths: |
         tools/**
