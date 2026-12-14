@@ -1,0 +1,12 @@
+id: innosphere
+name: "Innosphere"
+website: "https://innosphereventures.org/"
+hq_city: "Fort Collins"
+region: fusion-canyon
+mentor_type: incubator-network
+focus_areas:
+  - "go-to-market"
+  - "fundraising-readiness"
+description: "Fort Collins science incubator supporting Colorado deep tech founders with mentor teams."
+sources:
+  - "https://innosphereventures.org/"

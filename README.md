@@ -1,0 +1,78 @@
+# Colorado Mentor Leaderboard
+
+Mentorus is an AI agent run by Colorado Startups.
+
+```mermaid
+flowchart LR
+  M["Official mentor program & hub websites"] --> D["Verified Mentor Directory (A to Z)"]
+  D --> MN["Mentorus: AI agent run by Colorado Startups"]
+  MN --> UI["Core-Register UI (Zero keeper art beside mentor logos)"]
+  I["March private D1 log intake"] --> P["Paul verifies Past-Year Time Mentored (# hours)"]
+  P --> A["Early April verified ranking + 90-day purge"]
+  R["Verified founder ratings (N >= 5)"] --> K["Impact Karma (m=10, C=3.0, 24m decay, top-public)"]
+```
+
+## Dual-pillar scoring
+
+| Pillar | Measure | Publication rule |
+| --- | --- | --- |
+| Time Mentored (`#` hours) | Past-year verified mentoring hours, office hours, and cohort guidance supporting Colorado founders. | March private D1 intake, Paul verifies logs, early April ranking. Raw logs and calendar notes purge ninety days after publication. |
+| Impact Karma | Seven world-impact, goodwill, and founder-benefit criteria rated from `1` to `5`. | Cloudflare Turnstile and one-click email verification. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `top-public` visibility. |
+
+## Core-Register UI standard
+
+| Rule | Purpose |
+| --- | --- |
+| Core-register UI only | Keeps mentor standings readable as an institutional ledger. |
+| Zero keeper art beside marks | Prevents mascot characters from appearing adjacent to mentor program marks. |
+| Range or aggregate proof | Publishes verified hour ranges without exposing private calendar logs or session notes. |
+
+## Locked Colorado Startups regions
+
+| Region slug | Domain | Coverage |
+| --- | --- | --- |
+| `photon-mountain` | `photonmountain.org` | Boulder, Golden, Arvada, west Denver |
+| `space-peak` | `spacepeak.org` | Colorado Springs, Fountain |
+| `fusion-canyon` | `fusioncanyon.org` | Fort Collins, Loveland, Windsor |
+| `genome-basin` | `genomebasin.org` | Fitzsimons, CU Anschutz, RiNo, central and east Denver |
+| `aero-plateau` | `aeroplateau.org` | Denver International Airport corridor through Aurora to Centennial Airport |
+| `therma-mesa` | `thermamesa.org` | Durango and Southwest Colorado |
+
+`elsewhere` is the fallback slug for statewide or outside-corridor mentors.
+
+## Editions and status
+
+| Artifact | Entries | Status |
+| --- | ---: | --- |
+| [2026 directory](data/editions/2026-directory.yaml) | 14 | Unranked `honorees`, alphabetical, published `2026-12-13`. |
+| [Impact Karma seed](data/impact-karma/2026-seed.json) | 0 eligible entries | `collecting`, `min_ratings = 5`, `top-public`, no inferred ratings. |
+| Verified April hours edition | Pending March intake | Zero inferred mentoring hour totals in git. |
+
+## Mentorus MCP (`io.github.Colorado-Startups/mentorus`)
+
+**Mentorus is an AI agent run by Colorado Startups.** Its tools are read-only: `search_mentors`, `mentor_profile`, `top_community_mentors`, `mentor_impact_karma`, and `mentor_quadrant_summary`.
+
+| Mode | Endpoint or command | Protocol support |
+| --- | --- | --- |
+| Streamable HTTP (Worker) | `https://coloradostartups.org/mcp/mentorus` | Dual-spec `2026-07-28` (`server/discover`) and `2025-06-18` (`initialize`). |
+| Local Stdio | `node mcp/stdio-server.ts` | Offline read-only JSON-RPC over stdio against `dist/mentors.json`. |
+
+## Public resources and verification
+
+| Resource | Link |
+| --- | --- |
+| Public Project Board | [Mentor Leaderboard (#44)](https://github.com/orgs/Colorado-Startups/projects/44) |
+| Repository Issues | [Bugs & Prioritized Queue](https://github.com/Colorado-Startups/mentor-leaderboard/issues) |
+| Rubric | [rubric/tracks.json](rubric/tracks.json) |
+| Mentor catalog | [data/mentors/](data/mentors/) |
+
+```sh
+npx tsc --noEmit
+node tools/checks.ts --self-test
+node tools/checks.ts
+node scripts/validate_and_build.ts --self-test
+node scripts/validate_and_build.ts --check
+node --test scripts/test_mentors.ts
+node --test mcp/test-stdio.ts
+node --test worker/test/worker.test.ts
+```

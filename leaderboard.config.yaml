@@ -1,0 +1,44 @@
+schemaVersion: 1
+slug: mentors
+communityName: Colorado Mentor Leaderboard
+topic: mentors
+siteUrl: https://coloradostartups.org/mentors/
+keeperName: Mentorus
+coreRegisterOnly: true
+
+proof:
+  metricName: "Past-Year Verified Time Mentored (Hours)"
+  unit: hours
+  rollingYears: 1
+  intakeMonth: March
+  revealMonth: April
+  rawPurgeDays: 90
+
+karma:
+  priorMean: 3.0
+  bayesianM: 10
+  halfLifeMonths: 24
+  minPublicRatings: 5
+  visibilityMode: top-public
+  criteria:
+    - id: world_impact
+      label: "World Impact, Goodwill & Community Benefit"
+      weight: 0.20
+    - id: goodwill_generosity
+      label: "Generosity & No-Strings Help"
+      weight: 0.20
+    - id: founder_benefit
+      label: "Clear Founder Benefit & Outcomes"
+      weight: 0.15
+    - id: actionable_guidance
+      label: "Practical, Specific Guidance"
+      weight: 0.15
+    - id: colorado_commitment
+      label: "Colorado Ecosystem Commitment"
+      weight: 0.10
+    - id: responsiveness
+      label: "Responsiveness & Follow-Through"
+      weight: 0.10
+    - id: inclusivity_trust
+      label: "Trust, Candor & Inclusivity"
+      weight: 0.10

@@ -1,0 +1,22 @@
+{
+  "edition": "2026-directory",
+  "mentor_count": 14,
+  "regions": {
+    "fusion-canyon": 2,
+    "genome-basin": 1,
+    "photon-mountain": 7,
+    "space-peak": 3,
+    "therma-mesa": 1
+  },
+  "mentor_types": {
+    "accelerator-program": 1,
+    "civic-nonprofit": 1,
+    "fellowship-program": 2,
+    "incubator-network": 2,
+    "mentor-network": 2,
+    "mentor-program": 1,
+    "peer-network": 1,
+    "sbdc-office": 3,
+    "university-accelerator": 1
+  }
+}

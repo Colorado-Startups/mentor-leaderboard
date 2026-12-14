@@ -1,0 +1,233 @@
+{
+  "edition": "2026-directory",
+  "kind": "honorees",
+  "published": "2026-12-13",
+  "core_register_ui": true,
+  "disclosure": "Mentorus is an AI agent run by Colorado Startups.",
+  "mentors": [
+    {
+      "id": "boulder-small-business-development-center",
+      "name": "Boulder Small Business Development Center",
+      "website": "https://bouldersbdc.com/",
+      "hq_city": "Boulder",
+      "region": "photon-mountain",
+      "mentor_type": "sbdc-office",
+      "focus_areas": [
+        "founder-coaching",
+        "office-hours"
+      ],
+      "description": "Boulder advisory center providing free business consulting and founder mentoring.",
+      "sources": [
+        "https://bouldersbdc.com/"
+      ]
+    },
+    {
+      "id": "catalyze-cu",
+      "name": "Catalyze CU",
+      "website": "https://www.colorado.edu/catalyzecu/",
+      "hq_city": "Boulder",
+      "region": "photon-mountain",
+      "mentor_type": "university-accelerator",
+      "focus_areas": [
+        "founder-coaching",
+        "product-strategy"
+      ],
+      "description": "Boulder university accelerator pairing university ventures with experienced founder mentors.",
+      "sources": [
+        "https://www.colorado.edu/catalyzecu/"
+      ]
+    },
+    {
+      "id": "colorado-bioscience-institute",
+      "name": "Colorado BioScience Institute",
+      "website": "https://www.cobioinstitute.org/",
+      "hq_city": "Denver",
+      "region": "genome-basin",
+      "mentor_type": "civic-nonprofit",
+      "focus_areas": [
+        "founder-coaching",
+        "go-to-market"
+      ],
+      "description": "Life sciences workforce and executive mentorship program supporting biotech founders across Colorado.",
+      "sources": [
+        "https://www.cobioinstitute.org/"
+      ]
+    },
+    {
+      "id": "denver-metro-small-business-development-center",
+      "name": "Denver Metro Small Business Development Center",
+      "website": "https://www.denversbdc.org/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "mentor_type": "sbdc-office",
+      "focus_areas": [
+        "founder-coaching",
+        "go-to-market"
+      ],
+      "description": "Denver advising office connecting small businesses and startups with experienced advisors.",
+      "sources": [
+        "https://www.denversbdc.org/"
+      ]
+    },
+    {
+      "id": "exponential-impact",
+      "name": "Exponential Impact",
+      "website": "https://www.exponentialimpact.com/",
+      "hq_city": "Colorado Springs",
+      "region": "space-peak",
+      "mentor_type": "accelerator-program",
+      "focus_areas": [
+        "founder-coaching",
+        "community-impact"
+      ],
+      "description": "Colorado Springs accelerator and venture studio connecting emerging founders with experienced operator mentors.",
+      "sources": [
+        "https://www.exponentialimpact.com/"
+      ]
+    },
+    {
+      "id": "founders-network",
+      "name": "Founders Network",
+      "website": "https://foundersnetwork.com/mentoring-programs/denver/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "mentor_type": "peer-network",
+      "focus_areas": [
+        "founder-coaching",
+        "fundraising-readiness"
+      ],
+      "description": "Denver peer mentoring chapter connecting tech founders with structured mentor tracks.",
+      "sources": [
+        "https://foundersnetwork.com/mentoring-programs/denver/"
+      ]
+    },
+    {
+      "id": "innosphere",
+      "name": "Innosphere",
+      "website": "https://innosphereventures.org/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "mentor_type": "incubator-network",
+      "focus_areas": [
+        "go-to-market",
+        "fundraising-readiness"
+      ],
+      "description": "Fort Collins science incubator supporting Colorado deep tech founders with mentor teams.",
+      "sources": [
+        "https://innosphereventures.org/"
+      ]
+    },
+    {
+      "id": "larimer-small-business-development-center",
+      "name": "Larimer Small Business Development Center",
+      "website": "https://larimersbdc.org/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "mentor_type": "sbdc-office",
+      "focus_areas": [
+        "founder-coaching",
+        "office-hours"
+      ],
+      "description": "Fort Collins advisory center offering confidential business advising and founder workshops.",
+      "sources": [
+        "https://larimersbdc.org/"
+      ]
+    },
+    {
+      "id": "scale-to-1m-startup-program",
+      "name": "Scale to $1M Startup Program",
+      "website": "https://ventureattractor.org/scale-to-1million/",
+      "hq_city": "Colorado Springs",
+      "region": "space-peak",
+      "mentor_type": "mentor-program",
+      "focus_areas": [
+        "founder-coaching",
+        "fundraising-readiness"
+      ],
+      "description": "Colorado Springs pre accelerator pairing early founders with dedicated executive mentors.",
+      "sources": [
+        "https://ventureattractor.org/scale-to-1million/"
+      ]
+    },
+    {
+      "id": "scape",
+      "name": "SCAPE",
+      "website": "https://www.goscape.org/",
+      "hq_city": "Durango",
+      "region": "therma-mesa",
+      "mentor_type": "incubator-network",
+      "focus_areas": [
+        "founder-coaching",
+        "fundraising-readiness"
+      ],
+      "description": "Durango accelerator and mentor network helping Southwest Colorado ventures grow.",
+      "sources": [
+        "https://www.goscape.org/"
+      ]
+    },
+    {
+      "id": "score-colorado-springs",
+      "name": "SCORE Colorado Springs",
+      "website": "https://coloradosprings.score.org/",
+      "hq_city": "Colorado Springs",
+      "region": "space-peak",
+      "mentor_type": "mentor-network",
+      "focus_areas": [
+        "founder-coaching",
+        "office-hours"
+      ],
+      "description": "Colorado Springs volunteer mentor chapter providing confidential founder advising.",
+      "sources": [
+        "https://coloradosprings.score.org/"
+      ]
+    },
+    {
+      "id": "score-denver",
+      "name": "SCORE Denver",
+      "website": "https://denver.score.org/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "mentor_type": "mentor-network",
+      "focus_areas": [
+        "founder-coaching",
+        "office-hours"
+      ],
+      "description": "Denver volunteer mentor chapter offering free advising and small business workshops.",
+      "sources": [
+        "https://denver.score.org/"
+      ]
+    },
+    {
+      "id": "unreasonable-group",
+      "name": "Unreasonable Group",
+      "website": "https://unreasonablegroup.com/",
+      "hq_city": "Boulder",
+      "region": "photon-mountain",
+      "mentor_type": "fellowship-program",
+      "focus_areas": [
+        "community-impact",
+        "go-to-market"
+      ],
+      "description": "Boulder global fellowship connecting growth stage impact entrepreneurs with seasoned mentors.",
+      "sources": [
+        "https://unreasonablegroup.com/"
+      ]
+    },
+    {
+      "id": "watson-institute",
+      "name": "Watson Institute",
+      "website": "https://watson.is/",
+      "hq_city": "Boulder",
+      "region": "photon-mountain",
+      "mentor_type": "fellowship-program",
+      "focus_areas": [
+        "community-impact",
+        "founder-coaching"
+      ],
+      "description": "Boulder social impact fellowship offering training, mentors, and community support.",
+      "sources": [
+        "https://watson.is/"
+      ]
+    }
+  ]
+}
