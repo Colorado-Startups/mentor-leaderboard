@@ -231,7 +231,11 @@
       "description": "Denver volunteer mentor chapter offering free advising and small business workshops.",
       "sources": [
         "https://denver.score.org/"
-      ]
+      ],
+      "address": "721 19th St, Room 426, Denver, Colorado 80202",
+      "lat": 39.748181,
+      "lon": -104.988729,
+      "geo_source": "https://www.score.org/co/denver-wy"
     },
     {
       "id": "unreasonable-group",
@@ -247,7 +251,11 @@
       "description": "Boulder global fellowship connecting growth stage impact entrepreneurs with seasoned mentors.",
       "sources": [
         "https://unreasonablegroup.com/"
-      ]
+      ],
+      "address": "2101 Pearl St, Boulder, Colorado 80302",
+      "lat": 40.020384,
+      "lon": -105.26814,
+      "geo_source": "https://privacy.unreasonablegroup.com/cdn/notice.html"
     },
     {
       "id": "watson-institute",

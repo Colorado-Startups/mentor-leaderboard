@@ -144,6 +144,14 @@ test("optional geo fields validate approved public geo_source hosts and reject u
   rec.geo_source = "https://sbdc.colorado.gov/boulder";
   assert.equal(validateMentor(rec, "score-denver.yaml"), "denver.score.org");
 
+  const sbaRec = clone(rec);
+  sbaRec.geo_source = "https://www.sba.gov/district/colorado";
+  assert.equal(validateMentor(sbaRec, "score-denver.yaml"), "denver.score.org");
+
+  const scoreParentRec = clone(rec);
+  scoreParentRec.geo_source = "https://www.score.org/co/denver-wy";
+  assert.equal(validateMentor(scoreParentRec, "score-denver.yaml"), "denver.score.org");
+
   const badGeo = clone(rec);
   badGeo.geo_source = "https://other-unapproved.invalid/profile";
   assert.throws(() => validateMentor(badGeo, "score-denver.yaml"), /geo_source must be an official mentor or public record/);
