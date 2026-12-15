@@ -300,7 +300,13 @@ export const APPROVED_PUBLIC_GEO_HOSTS = new Set([
 ]);
 
 function isApprovedGeoHost(geoHost: string, websiteHost: string): boolean {
-  if (geoHost === websiteHost) return true;
+  if (
+    geoHost === websiteHost ||
+    geoHost.endsWith(`.${websiteHost}`) ||
+    (geoHost.includes(".") && websiteHost.endsWith(`.${geoHost}`))
+  ) {
+    return true;
+  }
   for (const approved of APPROVED_PUBLIC_GEO_HOSTS) {
     if (geoHost === approved || geoHost.endsWith(`.${approved}`)) return true;
   }
