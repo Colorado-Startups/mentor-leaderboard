@@ -295,6 +295,7 @@ export const APPROVED_PUBLIC_GEO_HOSTS = new Set([
   "coloradogives.org",
   "denverchamber.org",
   "innosphere.org",
+  "sba.gov",
   "sbdc.colorado.gov",
 ]);
 
