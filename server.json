@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Colorado-Startups/mentorus",
+  "title": "Mentorus by Colorado Startups",
+  "description": "Mentorus is an AI agent run by Colorado Startups. Read-only mentor directory and Mentor Karma.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Colorado-Startups/mentor-leaderboard",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://coloradostartups.org/mcp/mentorus"
+    }
+  ]
+}
