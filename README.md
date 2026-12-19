@@ -36,7 +36,8 @@ flowchart LR
 | `fusion-canyon` | `fusioncanyon.org` | Fort Collins, Loveland, Windsor |
 | `genome-basin` | `genomebasin.org` | Fitzsimons, CU Anschutz, RiNo, central and east Denver |
 | `aero-plateau` | `aeroplateau.org` | Denver International Airport corridor through Aurora to Centennial Airport |
-| `therma-mesa` | `thermamesa.org` | Durango and Southwest Colorado |
+| `therma-caldera` | `thermacaldera.co` | Durango and Southwest Colorado |
+| `helios-mesa` | `heliosmesa.co` | Grand Junction, Fruita, and Palisade |
 
 `elsewhere` is the fallback slug for statewide or outside-corridor mentors.
 
