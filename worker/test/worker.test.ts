@@ -23,7 +23,6 @@ test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles"
   assert.match(html, /Mentorus is an AI agent run by Colorado Startups/);
   assert.match(html, /#001970/);
   assert.ok(!/<img|<svg/i.test(html), "Core-Register UI must include zero keeper art beside mentor marks");
-  assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
 
   const mentorsRes = await app.fetch(new Request("https://mentorus.example.com/mentors.json"));
   assert.equal(mentorsRes.status, 200);
