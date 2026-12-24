@@ -23,6 +23,11 @@ test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles"
   assert.match(html, /Mentorus is an AI agent run by Colorado Startups/);
   assert.match(html, /#001970/);
   assert.ok(!/<img|<svg/i.test(html), "Core-Register UI must include zero keeper art beside mentor marks");
+  assert.equal((html.match(/id="rate-karma"/g) ?? []).length, 1);
+  assert.ok(html.includes('data-quest-key="karma-mentors"'));
+  assert.ok(html.includes('data-member-quest-id="karma_mentors"'));
+  assert.ok(html.includes('data-fast-path="verified-member"'));
+  assert.ok(html.includes("https://coloradostartups.org/mentors/rate/#rate-karma"));
 
   const mentorsRes = await app.fetch(new Request("https://mentorus.example.com/mentors.json"));
   assert.equal(mentorsRes.status, 200);
