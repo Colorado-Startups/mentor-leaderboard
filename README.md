@@ -17,7 +17,7 @@ flowchart LR
 | Pillar | Measure | Publication rule |
 | --- | --- | --- |
 | Time Mentored (`#` hours) | Past-year verified mentoring hours, office hours, and cohort guidance supporting Colorado founders. | March private D1 intake, Paul verifies logs, early April ranking. Raw logs and calendar notes purge ninety days after publication. |
-| Impact Karma | Seven world-impact, goodwill, and founder-benefit criteria rated from `1` to `5`. | Cloudflare Turnstile and one-click email verification. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `top-public` visibility. |
+| Impact Karma | Seven world-impact, goodwill, and founder-benefit criteria rated from `1` to `5`. | Verified community members fast-path (no extra confirmation email); Cloudflare Turnstile and one-click email verification fallback. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `top-public` visibility. Anchor: `#rate-karma` (`karma-mentors` / `karma_mentors`) at `https://coloradostartups.org/mentors/rate/#rate-karma`. |
 
 ## Core-Register UI standard
 
