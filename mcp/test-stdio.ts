@@ -144,7 +144,7 @@ test("stdio Mentorus server answers discovery, tools/list, and read-only mentor 
       count: number;
       mentors: Array<{ id: string }>;
     };
-    assert.match(parsed.disclosure, /Mentorus is an AI agent run by Colorado Startups/);
+    assert.match(parsed.disclosure, /Mentorus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
     assert.ok(parsed.count >= 1);
     assert.ok(parsed.mentors.some((m) => m.id === "scape"));
   } finally {

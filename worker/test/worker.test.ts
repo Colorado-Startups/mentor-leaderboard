@@ -20,7 +20,7 @@ test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles"
   const html = await (await app.fetch(new Request("https://mentorus.example.com/"))).text();
   assert.match(html, /Colorado Mentor Leaderboard/);
   assert.match(html, /Core-Register UI only/);
-  assert.match(html, /Mentorus is an AI agent run by Colorado Startups/);
+  assert.match(html, /Mentorus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
   assert.match(html, /#001970/);
   assert.ok(!/<img|<svg/i.test(html), "Core-Register UI must include zero keeper art beside mentor marks");
   assert.equal((html.match(/id="rate-karma"/g) ?? []).length, 1);

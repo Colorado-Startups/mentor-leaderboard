@@ -3,7 +3,7 @@
   "kind": "honorees",
   "published": "2026-12-13",
   "core_register_ui": true,
-  "disclosure": "Mentorus is an AI agent run by Colorado Startups.",
+  "disclosure": "Mentorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado mentor program data.",
   "mentors": [
     {
       "id": "boulder-small-business-development-center",
