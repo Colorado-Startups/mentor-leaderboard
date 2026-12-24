@@ -429,7 +429,7 @@ export function validateTracks(tracks: unknown): TracksDoc {
       tracks.keeper.id === "mentorus" &&
       tracks.keeper.name === "Mentorus" &&
       typeof tracks.keeper.disclosure === "string" &&
-      tracks.keeper.disclosure.includes("Mentorus is an AI agent run by Colorado Startups"),
+      tracks.keeper.disclosure.includes("Mentorus is a Hero Agent run by Colorado Startups"),
     "Mentorus AI disclosure required",
   );
 

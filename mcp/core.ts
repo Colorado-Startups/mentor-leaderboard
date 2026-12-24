@@ -1,7 +1,7 @@
 // Pure, dependency-free Mentorus MCP definitions and read-only tool logic.
 // Zero Node builtins or import.meta.url so Node stdio and Cloudflare Workers share one core.
 
-export const DISCLOSURE = "Mentorus is an AI agent run by Colorado Startups." as const;
+export const DISCLOSURE = "Mentorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado mentor program data." as const;
 
 export const SERVER_ID = "io.github.Colorado-Startups/mentorus" as const;
 
@@ -109,7 +109,7 @@ export const SERVER_INFO = {
   id: SERVER_ID,
   name: "mentorus",
   title: "Mentorus by Colorado Startups",
-  version: "1.0.0",
+  version: "1.0.1",
   description: DISCLOSURE,
 } as const;
 

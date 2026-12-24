@@ -1,11 +1,11 @@
 # Colorado Mentor Leaderboard
 
-Mentorus is an AI agent run by Colorado Startups.
+Mentorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado mentor program data ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147).
 
 ```mermaid
 flowchart LR
   M["Official mentor program & hub websites"] --> D["Verified Mentor Directory (A to Z)"]
-  D --> MN["Mentorus: AI agent run by Colorado Startups"]
+  D --> MN["Mentorus: Hero Agent run by Colorado Startups"]
   MN --> UI["Core-Register UI (Zero keeper art beside mentor logos)"]
   I["March private D1 log intake"] --> P["Paul verifies Past-Year Time Mentored (# hours)"]
   P --> A["Early April verified ranking + 90-day purge"]
@@ -51,7 +51,7 @@ flowchart LR
 
 ## Mentorus MCP (`io.github.Colorado-Startups/mentorus`)
 
-**Mentorus is an AI agent run by Colorado Startups.** Its tools are read-only: `search_mentors`, `mentor_profile`, `top_community_mentors`, `mentor_impact_karma`, and `mentor_quadrant_summary`.
+**Mentorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado mentor program data.** Its tools are read-only: `search_mentors`, `mentor_profile`, `top_community_mentors`, `mentor_impact_karma`, and `mentor_quadrant_summary`.
 
 | Mode | Endpoint or command | Protocol support |
 | --- | --- | --- |
