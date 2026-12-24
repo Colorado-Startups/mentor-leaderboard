@@ -20,6 +20,10 @@ karma:
   halfLifeMonths: 24
   minPublicRatings: 5
   visibilityMode: top-public
+  rateAnchor: "#rate-karma"
+  questKey: karma-mentors
+  rateUrl: "https://coloradostartups.org/mentors/rate/#rate-karma"
+  verifiedSessionFastPath: true
   criteria:
     - id: world_impact
       label: "World Impact, Goodwill & Community Benefit"
