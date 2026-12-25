@@ -64,6 +64,9 @@ flowchart LR
 | --- | --- |
 | Public Project Board | [Mentor Leaderboard (#44)](https://github.com/orgs/Colorado-Startups/projects/44) |
 | Repository Issues | [Bugs & Prioritized Queue](https://github.com/Colorado-Startups/mentor-leaderboard/issues) |
+| Visual Wiki | [Home](docs/wiki/Home.md) |
+| Scoring Spec | [Dual-Pillar Scoring](docs/wiki/Dual-Pillar-Scoring.md) |
+| MCP Guide | [Mentorus MCP](docs/wiki/Mentorus-MCP.md) |
 | Rubric | [rubric/tracks.json](rubric/tracks.json) |
 | Mentor catalog | [data/mentors/](data/mentors/) |
 
@@ -73,6 +76,7 @@ node tools/checks.ts --self-test
 node tools/checks.ts
 node scripts/validate_and_build.ts --self-test
 node scripts/validate_and_build.ts --check
+node scripts/generate_wiki.ts --check
 node --test scripts/test_mentors.ts
 node --test mcp/test-stdio.ts
 node --test worker/test/worker.test.ts
