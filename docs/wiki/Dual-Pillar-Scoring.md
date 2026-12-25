@@ -19,7 +19,7 @@ flowchart LR
 | --- | --- |
 | Window | Past year (rolling twelve months) of verified mentoring hours, office hours, and structured cohort guidance supporting Colorado founders |
 | Intake month | March via private Cloudflare D1 intake |
-| Reveal month | Early April after Paul verifies qualifying mentorship logs |
+| Reveal month | Early April after maintainer verification of qualifying mentorship logs |
 | Raw retention | All private session logs, calendar notes, and intake sheets purge `90` days after publication ([`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
 | Git boundary | Zero raw session logs, calendar notes, or unverified hour totals ever enter this repository |
 

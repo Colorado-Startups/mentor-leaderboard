@@ -132,7 +132,7 @@ export function renderWikiHome(
     "```mermaid",
     "flowchart LR",
     `  DIR["🧑‍🏫 ${stats.mentor_count} Verified Mentors<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]`,
-    '  IN["🌱 March Private D1 Intake<br/>Past-Year Time Mentored (# hours)<br/>+ Verified Account & Turnstile Ratings"] -->|"Paul Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]',
+    '  IN["🌱 March Private D1 Intake<br/>Past-Year Time Mentored (# hours)<br/>+ Verified Account & Turnstile Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]',
     '  PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Session Logs Deleted"]',
     '  PUB --> WEB["🌐 coloradostartups.org/mentors/<br/>Core-Register UI (Zero keeper art beside marks)"]',
     '  PUB --> MCP["🤖 Dual-Spec Mentorus /mcp<br/>2026-07-28 + 2025-06-18"]',
