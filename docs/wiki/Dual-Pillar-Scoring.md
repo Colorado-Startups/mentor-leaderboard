@@ -37,22 +37,22 @@ flowchart LR
 
 ### Seven Impact Karma Criteria (`sum = 1.00`)
 
-| Criterion ID | Label | Weight |
-| --- | --- | ---: |
-| `world_impact` | World Impact, Goodwill & Community Benefit | `0.20` |
-| `goodwill_generosity` | Generosity & No-Strings Help | `0.20` |
-| `founder_benefit` | Clear Founder Benefit & Outcomes | `0.15` |
-| `actionable_guidance` | Practical, Specific Guidance | `0.15` |
-| `colorado_commitment` | Colorado Ecosystem Commitment | `0.10` |
-| `responsiveness` | Responsiveness & Follow-Through | `0.10` |
-| `inclusivity_trust` | Trust, Candor & Inclusivity | `0.10` |
+| Criterion ID | Label | 1 to 5 Scale | Weight |
+| --- | --- | --- | ---: |
+| `world_impact` | Good-Karma Energy | 1: Self-promoting · 5: Builds founders for the long haul | `0.20` |
+| `goodwill_generosity` | No-Strings Generosity | 1: Hidden sales pitch · 5: Gives freely, asks nothing back | `0.20` |
+| `founder_benefit` | Real Founder Wins | 1: Nice chat, zero impact · 5: Changed the company trajectory | `0.15` |
+| `actionable_guidance` | Unstuck Factor | 1: Vague platitudes · 5: Tactics you can use Monday | `0.15` |
+| `colorado_commitment` | Colorado Connector | 1: Siloed · 5: Plugs you into the right locals | `0.10` |
+| `responsiveness` | Shows Up | 1: Flakes on office hours · 5: Replies fast, follows through | `0.10` |
+| `inclusivity_trust` | Warm, Candid Room | 1: Gatekeeps newcomers · 5: Safe, honest space for all | `0.10` |
 
 ### Five Karma Tiers
 
-| Tier ID | Label | Score range | Public in `top-public` |
-| --- | --- | --- | --- |
-| `peak-backer` | Peak Backer | `4.30` to `5.00` | Yes |
-| `basecamp-ally` | Basecamp Ally | `3.60` to `4.29` | Yes |
-| `trail-partner` | Trail Partner | `2.80` to `3.59` | Yes |
-| `rocky-path` | Rocky Path | `2.00` to `2.79` | No (member-gated) |
-| `greedy-goblin` | Greedy Goblin | `1.00` to `1.99` | No (member-gated) |
+| Tier ID | Label | Mascot | Score range | Public in `top-public` |
+| --- | --- | --- | --- | --- |
+| `peak-backer` | Guide Titan | Titan | `4.30` to `5.00` | Yes |
+| `basecamp-ally` | Mentor Dwarf | Dwarf | `3.60` to `4.29` | Yes |
+| `trail-partner` | Advisor Gnome | Gnome | `2.80` to `3.59` | Yes |
+| `rocky-path` | Foggy Gremlin | Gremlin | `2.00` to `2.79` | No (member-gated) |
+| `greedy-goblin` | Pitch Goblin | Goblin | `1.00` to `1.99` | No (member-gated) |

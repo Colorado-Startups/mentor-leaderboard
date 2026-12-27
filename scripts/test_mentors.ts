@@ -196,7 +196,7 @@ test("wiki files exist, stay synced with generator, and carry Mentorus disclosur
   assert.ok(home.includes("#rate-karma"));
 
   const scoring = readFileSync(join(ROOT, "docs", "wiki", "Dual-Pillar-Scoring.md"), "utf8");
-  assert.ok(scoring.includes("World Impact, Goodwill & Community Benefit"));
+  assert.ok(scoring.includes("Good-Karma Energy"));
   assert.ok(scoring.includes("#rate-karma"));
 });
 
