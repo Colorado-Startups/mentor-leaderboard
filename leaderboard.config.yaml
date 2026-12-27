@@ -26,23 +26,23 @@ karma:
   verifiedSessionFastPath: true
   criteria:
     - id: world_impact
-      label: "World Impact, Goodwill & Community Benefit"
+      label: "Good-Karma Energy"
       weight: 0.20
     - id: goodwill_generosity
-      label: "Generosity & No-Strings Help"
+      label: "No-Strings Generosity"
       weight: 0.20
     - id: founder_benefit
-      label: "Clear Founder Benefit & Outcomes"
+      label: "Real Founder Wins"
       weight: 0.15
     - id: actionable_guidance
-      label: "Practical, Specific Guidance"
+      label: "Unstuck Factor"
       weight: 0.15
     - id: colorado_commitment
-      label: "Colorado Ecosystem Commitment"
+      label: "Colorado Connector"
       weight: 0.10
     - id: responsiveness
-      label: "Responsiveness & Follow-Through"
+      label: "Shows Up"
       weight: 0.10
     - id: inclusivity_trust
-      label: "Trust, Candor & Inclusivity"
+      label: "Warm, Candid Room"
       weight: 0.10

@@ -43,44 +43,58 @@
       "criteria": [
         {
           "id": "world_impact",
-          "title": "World Impact, Goodwill & Community Benefit",
-          "weight": 0.2
+          "title": "Good-Karma Energy",
+          "weight": 0.2,
+          "low_anchor": "Self-promoting",
+          "high_anchor": "Builds founders for the long haul"
         },
         {
           "id": "goodwill_generosity",
-          "title": "Generosity & No-Strings Help",
-          "weight": 0.2
+          "title": "No-Strings Generosity",
+          "weight": 0.2,
+          "low_anchor": "Hidden sales pitch",
+          "high_anchor": "Gives freely, asks nothing back"
         },
         {
           "id": "founder_benefit",
-          "title": "Clear Founder Benefit & Outcomes",
-          "weight": 0.15
+          "title": "Real Founder Wins",
+          "weight": 0.15,
+          "low_anchor": "Nice chat, zero impact",
+          "high_anchor": "Changed the company trajectory"
         },
         {
           "id": "actionable_guidance",
-          "title": "Practical, Specific Guidance",
-          "weight": 0.15
+          "title": "Unstuck Factor",
+          "weight": 0.15,
+          "low_anchor": "Vague platitudes",
+          "high_anchor": "Tactics you can use Monday"
         },
         {
           "id": "colorado_commitment",
-          "title": "Colorado Ecosystem Commitment",
-          "weight": 0.1
+          "title": "Colorado Connector",
+          "weight": 0.1,
+          "low_anchor": "Siloed",
+          "high_anchor": "Plugs you into the right locals"
         },
         {
           "id": "responsiveness",
-          "title": "Responsiveness & Follow-Through",
-          "weight": 0.1
+          "title": "Shows Up",
+          "weight": 0.1,
+          "low_anchor": "Flakes on office hours",
+          "high_anchor": "Replies fast, follows through"
         },
         {
           "id": "inclusivity_trust",
-          "title": "Trust, Candor & Inclusivity",
-          "weight": 0.1
+          "title": "Warm, Candid Room",
+          "weight": 0.1,
+          "low_anchor": "Gatekeeps newcomers",
+          "high_anchor": "Safe, honest space for all"
         }
       ],
       "tiers": [
         {
           "id": "peak-backer",
-          "label": "Peak Backer",
+          "label": "Summit Guide",
           "min": 4.3,
           "max": 5.0,
           "tone": "positive",
@@ -88,7 +102,7 @@
         },
         {
           "id": "basecamp-ally",
-          "label": "Basecamp Ally",
+          "label": "Basecamp Mentor",
           "min": 3.6,
           "max": 4.29,
           "tone": "positive",
@@ -96,7 +110,7 @@
         },
         {
           "id": "trail-partner",
-          "label": "Trail Partner",
+          "label": "Trail Advisor",
           "min": 2.8,
           "max": 3.59,
           "tone": "neutral",
@@ -104,7 +118,7 @@
         },
         {
           "id": "rocky-path",
-          "label": "Rocky Path",
+          "label": "Foggy Advice",
           "min": 2.0,
           "max": 2.79,
           "tone": "caution",
@@ -112,7 +126,7 @@
         },
         {
           "id": "greedy-goblin",
-          "label": "Greedy Goblin",
+          "label": "Pitch Goblin",
           "min": 1.0,
           "max": 1.99,
           "tone": "caution",

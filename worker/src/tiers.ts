@@ -18,11 +18,11 @@ export interface KarmaTier {
 }
 
 export const KARMA_TIERS: readonly KarmaTier[] = [
-  { id: "peak-backer", label: "Peak Backer", min: 4.3, max: 5.0, tone: "positive", publicDefault: true },
-  { id: "basecamp-ally", label: "Basecamp Ally", min: 3.6, max: 4.29, tone: "positive", publicDefault: true },
-  { id: "trail-partner", label: "Trail Partner", min: 2.8, max: 3.59, tone: "neutral", publicDefault: true },
-  { id: "rocky-path", label: "Rocky Path", min: 2.0, max: 2.79, tone: "caution", publicDefault: false },
-  { id: "greedy-goblin", label: "Greedy Goblin", min: 1.0, max: 1.99, tone: "caution", publicDefault: false },
+  { id: "peak-backer", label: "Summit Guide", min: 4.3, max: 5.0, tone: "positive", publicDefault: true },
+  { id: "basecamp-ally", label: "Basecamp Mentor", min: 3.6, max: 4.29, tone: "positive", publicDefault: true },
+  { id: "trail-partner", label: "Trail Advisor", min: 2.8, max: 3.59, tone: "neutral", publicDefault: true },
+  { id: "rocky-path", label: "Foggy Advice", min: 2.0, max: 2.79, tone: "caution", publicDefault: false },
+  { id: "greedy-goblin", label: "Pitch Goblin", min: 1.0, max: 1.99, tone: "caution", publicDefault: false },
 ];
 
 export const RATING_TIERS = KARMA_TIERS;
