@@ -24,12 +24,12 @@ export const MAX_BATCH_SIZE = 20;
 
 export const REGION_SLUGS = [
   "photon-mountain",
-  "space-peak",
-  "fusion-canyon",
-  "genome-basin",
-  "aero-plateau",
-  "therma-caldera",
-  "helios-mesa",
+  "fluxon-ridge",
+  "plasma-prairie",
+  "neuron-basin",
+  "graviton-upland",
+  "therma-mesa",
+  "zeolite-plateau",
   "elsewhere",
 ] as const;
 

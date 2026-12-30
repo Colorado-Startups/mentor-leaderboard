@@ -2,11 +2,11 @@
   "edition": "2026-directory",
   "mentor_count": 14,
   "regions": {
-    "fusion-canyon": 2,
-    "genome-basin": 1,
+    "fluxon-ridge": 3,
+    "neuron-basin": 1,
     "photon-mountain": 7,
-    "space-peak": 3,
-    "therma-caldera": 1
+    "plasma-prairie": 2,
+    "therma-mesa": 1
   },
   "mentor_types": {
     "accelerator-program": 1,

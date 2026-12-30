@@ -6,12 +6,12 @@ import { test } from "node:test";
 
 const REGION_SLUGS = [
   "photon-mountain",
-  "space-peak",
-  "fusion-canyon",
-  "genome-basin",
-  "aero-plateau",
-  "therma-caldera",
-  "helios-mesa",
+  "fluxon-ridge",
+  "plasma-prairie",
+  "neuron-basin",
+  "graviton-upland",
+  "therma-mesa",
+  "zeolite-plateau",
   "elsewhere",
 ] as const;
 
@@ -136,7 +136,7 @@ test("stdio Mentorus server answers discovery, tools/list, and read-only mentor 
 
     const searched = await srv.request("tools/call", {
       name: "search_mentors",
-      arguments: { region: "therma-caldera" },
+      arguments: { region: "therma-mesa" },
     });
     assert.equal(searched.result?.resultType, "complete");
     const parsed = JSON.parse(searched.result?.content?.[0]?.text ?? "{}") as {
