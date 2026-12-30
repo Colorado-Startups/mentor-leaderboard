@@ -31,7 +31,7 @@ flowchart LR
 
 | Region slug | Domain | Coverage |
 | --- | --- | --- |
-| `photon-mountain` | `photonmountain.org` | Boulder, Golden, Arvada, west Denver |
+| `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, west Denver |
 | `fluxon-ridge` | `fluxon-ridge.coloradostartups.org` | Colorado Springs, Fountain |
 | `plasma-prairie` | `plasma-prairie.coloradostartups.org` | Fort Collins, Loveland, Windsor |
 | `neuron-basin` | `neuron-basin.coloradostartups.org` | Fitzsimons, CU Anschutz, RiNo, central and east Denver |
