@@ -37,19 +37,19 @@ flowchart LR
 | Distinct Colorado headquarters | 5 |
 | Impact Karma | `collecting` (0 entries, quorum `N >= 5`, `top-public`) |
 | Next verified reveal | Early April verified edition ranking mentor programs by past-year verified Colorado mentoring hours (`#`). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@6690987` |
 
 ## 🗺️ Regions
 
 | Region | Programs |
 | --- | ---: |
 | `photon-mountain` | 7 |
-| `space-peak` | 3 |
-| `fusion-canyon` | 2 |
-| `genome-basin` | 1 |
-| `aero-plateau` | 0 |
-| `therma-caldera` | 1 |
-| `helios-mesa` | 0 |
+| `fluxon-ridge` | 3 |
+| `plasma-prairie` | 2 |
+| `neuron-basin` | 1 |
+| `graviton-upland` | 0 |
+| `therma-mesa` | 1 |
+| `zeolite-plateau` | 0 |
 | `elsewhere` | 0 |
 
 ## 🧑‍🏫 Mentor Types

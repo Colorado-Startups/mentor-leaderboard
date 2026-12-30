@@ -50,7 +50,7 @@
       "name": "Colorado BioScience Institute",
       "website": "https://www.cobioinstitute.org/",
       "hq_city": "Denver",
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "mentor_type": "civic-nonprofit",
       "focus_areas": [
         "founder-coaching",
@@ -90,7 +90,7 @@
       "name": "Exponential Impact",
       "website": "https://www.exponentialimpact.com/",
       "hq_city": "Colorado Springs",
-      "region": "space-peak",
+      "region": "fluxon-ridge",
       "mentor_type": "accelerator-program",
       "focus_areas": [
         "founder-coaching",
@@ -126,7 +126,7 @@
       "name": "Innosphere",
       "website": "https://innosphereventures.org/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "mentor_type": "incubator-network",
       "focus_areas": [
         "go-to-market",
@@ -146,7 +146,7 @@
       "name": "Larimer Small Business Development Center",
       "website": "https://larimersbdc.org/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "mentor_type": "sbdc-office",
       "focus_areas": [
         "founder-coaching",
@@ -166,7 +166,7 @@
       "name": "Scale to $1M Startup Program",
       "website": "https://ventureattractor.org/scale-to-1million/",
       "hq_city": "Colorado Springs",
-      "region": "space-peak",
+      "region": "fluxon-ridge",
       "mentor_type": "mentor-program",
       "focus_areas": [
         "founder-coaching",
@@ -186,7 +186,7 @@
       "name": "SCAPE",
       "website": "https://www.goscape.org/",
       "hq_city": "Durango",
-      "region": "therma-caldera",
+      "region": "therma-mesa",
       "mentor_type": "incubator-network",
       "focus_areas": [
         "founder-coaching",
@@ -206,7 +206,7 @@
       "name": "SCORE Colorado Springs",
       "website": "https://coloradosprings.score.org/",
       "hq_city": "Colorado Springs",
-      "region": "space-peak",
+      "region": "fluxon-ridge",
       "mentor_type": "mentor-network",
       "focus_areas": [
         "founder-coaching",
