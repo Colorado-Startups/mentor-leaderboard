@@ -85,7 +85,7 @@ Cities with 2 or more listed programs across 5 distinct headquarters.
 | Core-Register UI | Institutional ledger presentation on `coloradostartups.org/mentors/` | Zero keeper art beside mentor program marks |
 | Reference template (`worker/`) | Reusable Cloudflare Worker + D1 template | `90`-day raw log purge and zero private calendar notes in git |
 | Community config (`leaderboard.config.yaml`) | `mentors` topic, `Mentorus` Hero Agent, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |
-| Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/mentorus` (`io.github.Colorado-Startups/mentorus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |
+| Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/leaderbeard` (`io.github.Colorado-Startups/mentorus`) | Free OAuth 2.1 account, offline `mcp/stdio-server.ts` |
 | Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |
 | `#rate-karma` quest hook | `karma-mentors` (`karma_mentors` in D1) | Verified Colorado Startups account required; one active rating per mentor per account, updatable anytime, at `https://coloradostartups.org/mentors/rate/#rate-karma` |
 
